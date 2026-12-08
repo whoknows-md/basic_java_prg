@@ -41,5 +41,6 @@ public class Test {
     sub();
     multi();
     div();
+    System.out.println("hello world");
   }
 }
