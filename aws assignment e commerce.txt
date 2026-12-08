@@ -1,0 +1,130 @@
+A company wants to host its e-commerce web application on AWS.
+
+The company has the following requirements:
+1. The application should be accessible through the internet.
+2. The application servers should run on EC2 instances.
+3. The application must be highly available across multiple Availability Zones.
+4. Application files and backups should be stored in S3.
+5. Additional storage should be attached to EC2 using EBS.
+6. Database information should be stored in Amazon RDS.
+7. Application servers should automatically scale based on traffic.
+8. Application performance and resource utilization should be monitored.
+9. IAM should be used to manage permissions securely.
+10. AWS CLI should be used to perform AWS operations.
+
+VPC Requirements:
+1. Create a custom VPC.
+2. Create four subnets across two Availability Zones.
+3. Attach an Internet Gateway.
+4. Create separate route tables for public and private subnets.
+5. Configure internet access for public subnets.
+6. Configure NAT Gateway for outbound internet access from private subnets.
+7. Associate the appropriate route tables with the subnets.
+
+
+
+IAM:
+Expected outcome: Your EC2 instances should be able to access S3 without storing AWS access keys on the instances.
+
+
+
+S3:
+Create an S3 bucket named using a globally unique name.
+Requirements:
+1. Enable bucket versioning.
+2. Keep Block Public Access enabled.
+3. Upload an HTML file into the bucket.
+4. Create a folder named application-backups.
+5. Upload a backup file into that folder.
+6. Configure lifecycle rules to transition older objects to a cheaper storage class.
+7. Access the bucket from EC2 using the IAM role.
+
+
+Task 4: EC2 and EBS
+Launch an EC2 instance for testing.
+
+Requirements:
+1. Launch an Ubuntu EC2 instance.
+2. Place it in a public subnet.
+3. Install Apache or Nginx.
+4. CLone ther Amazon Website
+5. Create an additional 10 GB EBS volume.
+6. Attach the EBS volume to the EC2 instance and perform mounting.
+Validation: Stop and start the EC2 instance and verify that the data in the mounted EBS volume is still available.
+
+
+
+Task 5: AWS CLI
+Install and configure AWS CLI on your local machine or EC2 instance.
+
+Perform the following operations using AWS CLI:
+1. Display the configured AWS identity.
+2. List all S3 buckets.
+3. Create an S3 bucket.
+4. Upload a file to S3.
+5. Download a file from S3.
+6. List EC2 instances.
+7. Describe available VPCs.
+8. Describe EBS volumes.
+9. List RDS instances.
+10. 
+
+
+Task 6: RDS
+Requirements:
+1. Create an RDS MySQL database.
+2. Use the private subnets for the DB subnet group.
+3. Connect to the database from your EC2 instance.
+4. Create a database named ecommerce.
+5. Create a table named customers.
+6. Insert at least five customer records.
+7. Run a SELECT query to retrieve the records.
+
+
+
+Task 7: Application Load Balancer (ALB)
+Create an Application Load Balancer.
+
+Requirements:
+1. Create an internet-facing ALB.
+2. Place it in both public subnets.
+3. Create a target group.
+4. Configure the target group to use HTTP on port 80.
+5. Configure a health check using /.
+6. Register two EC2 instances as targets.
+7. Configure an HTTP listener on port 80.
+8. Access the application using the ALB DNS name.
+
+Expected outcome: Traffic should be distributed across both EC2 instances.
+
+
+
+Task 8: Auto Scaling Group (ASG)
+Create an Auto Scaling Group for the application.
+
+Requirements:
+
+1. Create an Auto Scaling Group.
+2. Use two Availability Zones.
+3. Attach the ASG to the ALB target group.
+4. Configure the following capacity:
+Setting	Value
+Minimum capacity	2
+Desired capacity	2
+Maximum capacity	4
+
+8. Configure a scaling policy based on average CPU utilization.
+
+9. Set the target CPU utilization to 20%.
+
+10. Generate CPU load and observe automatic scaling.
+Expected outcome: When traffic increases and CPU utilization crosses the scaling target, ASG should launch additional EC2 instances.
+Task 9: CloudWatch
+Configure monitoring for your application.
+
+
+
+
+
+
+
